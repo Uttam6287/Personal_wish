@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Komal 💕</title>
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(to right, #ff9a9e, #fecfef);
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 80px;
+    color: white;
+    font-size: 35px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    position: absolute;
+}
+
+#yes {
+    background-color: red;
+    color: white;
+    left: 40%;
+    top: 60%;
+}
+
+#no {
+    background-color: white;
+    color: black;
+    left: 55%;
+    top: 60%;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+#ring {
+    display: none;
+    font-size: 80px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Komal 💕<br>Will you be my Valentine? 💌</h1>
+
+<button id="yes">Yes 💖</button>
+<button id="no">No 😢</button>
+
+<div id="ring">💍✨</div>
+
+<!-- Romantic Music -->
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const ring = document.getElementById("ring");
+
+// Move NO button when hovered
+noBtn.addEventListener("mouseover", function() {
+    noBtn.style.left = Math.random() * 80 + "%";
+    noBtn.style.top = Math.random() * 80 + "%";
+});
+
+// YES button action
+yesBtn.addEventListener("click", function() {
+    document.body.innerHTML = `
+        <h1 style="margin-top:100px; color:white;">
+        Yayyyy Komal!!! 💖😍<br>
+        You made me the happiest person alive! 🌹✨
+        LOVE YOU MY EVERYTHING❤️</h1>
+        <div style="font-size:100px;">💍✨</div>
+    `;
+});
+
+// Create floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 30 + 15 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
